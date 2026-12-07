@@ -4,7 +4,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.13.2'
+        classpath("com.android.tools.build:gradle:9.3.1")
     }
 }
 
@@ -15,6 +15,7 @@ allprojects {
     }
 }
 
-tasks.register('clean', Delete) {
-    delete rootProject.buildDir
+tasks.register("clean").configure {
+    delete("build")
 }
+

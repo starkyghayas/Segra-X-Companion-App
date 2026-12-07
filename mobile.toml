@@ -1,0 +1,9 @@
+[app]
+name = "segra_android"
+stylized-name = "Segra"
+identifier = "tv.segra.app"
+template-pack = "egui"
+
+[android]
+project-dir = "android"
+min-sdk-version = 24

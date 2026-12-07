@@ -1,40 +1,32 @@
-# Segra TV for Android
+# Segra for Android
 
-This project is a Rust Android shell for the official Segra TV website. It
-opens `https://segra.tv/` in Android's native system WebView, so the site's
-responsive layout adapts to phone and tablet screens and its current content
-stays up to date.
+Native Rust app for Segra TV using `egui` and Android NativeActivity. The app
+draws its screens in Rust and talks to Segra's HTTPS API; it does not embed the
+website in a WebView.
 
-## Scope
+## Current features
 
-The official site describes Segra as a Windows game recorder built on OBS.
-This Android companion displays the website and links to the official Windows
-release. It does not install or run the Windows recorder and does not record
-Android games.
+- Search the Segra games catalog
+- Search Segra users
+- Email sign-in, account registration, and sign-out
+- Android 7.0+ (`minSdk 24`) and ARMv7/ARM64/x86/x86_64 build targets
 
-## Android project
+Segra's public API bundle exposes clip metadata editing and deletion for account
+clips, but clip listing/download actions and the like/comment API routes still
+need verification. Those controls are not advertised as implemented yet.
+Email registration can require verification through Segra.
 
-`android/` contains an Android Studio Gradle project that packages the Rust
-library as a native Android app. It targets four common Android ABIs for
-universal phone and tablet support. The full screen follows orientation and
-size changes, and Segra's responsive website provides its own small and large
-screen layouts.
+## Build
 
-Install Android Studio with Android SDK Platform 37 and NDK installed. Rust,
-Cargo, and `cargo-mobile2` are required for the native build. From this folder,
-run:
+Install Rust, Android SDK Platform 35, NDK 27.2, Gradle 9.9.2, and the four Rust
+Android targets. Set `ANDROID_HOME`, `ANDROID_SDK_ROOT`, and `NDK_HOME`.
 
 ```sh
-cargo install cargo-mobile2 --version 0.23.0
-rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+cargo android build --release aarch64
 cd android
 ./gradlew assembleUniversalRelease
 ```
 
-The APK is created under `android/app/build/outputs/apk/universal/release/`.
-On Windows use `gradlew.bat assembleUniversalRelease` from the `android`
-folder. Set `ANDROID_HOME` and `NDK_HOME` to your installed SDK and NDK paths.
-
-The Android Studio app shell and packaging files are checked in. This Cloud
-workspace does not have the Android SDK/NDK or Android linker installed, so it
-cannot produce the APK here.
+The universal APK includes the ABIs built by the Gradle tasks. Use the
+`universal` flavor to install one APK on 64-bit and 32-bit ARM phones and the
+x86 emulator targets.
