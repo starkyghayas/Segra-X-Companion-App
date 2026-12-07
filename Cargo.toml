@@ -1,0 +1,48 @@
+[package]
+name = "segra_android"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "segra_android-desktop"
+path = "gen/bin/desktop.rs"
+
+[dependencies]
+
+[target.'cfg(target_os = "android")'.dependencies]
+wry = { version = "0.53.5", default-features = false, features = ["os-webview"] }
+tao = { version = "0.34.5", default-features = false, features = ["rwh_06"] }
+anyhow = "1.0"
+log = "0.4"
+android_logger = "0.13"
+jni = "0.21.0"
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+wry = { version = "0.53.5", features = ["x11"] }
+tao = { version = "0.34.5", features = ["x11", "rwh_06"] }
+anyhow = "1.0"
+log = "0.4"
+env_logger = "0.11"
+
+[package.metadata.cargo-android]
+app-activity-name = "tv.segra.app.MainActivity"
+app-dependencies = [
+    "androidx.webkit:webkit:1.6.1",
+    "androidx.appcompat:appcompat:1.7.1",
+    "com.google.android.material:material:1.12.0",
+    "androidx.activity:activity-ktx:1.10.1",
+    "androidx.lifecycle:lifecycle-process:2.10.0",
+]
+app-permissions = ["android.permission.INTERNET"]
+app-theme-parent = "Theme.MaterialComponents.DayNight.NoActionBar"
+
+[package.metadata.cargo-android.env-vars]
+WRY_ANDROID_PACKAGE = "tv.segra.app"
+WRY_ANDROID_LIBRARY = "segra_android"
+WRY_ANDROID_KOTLIN_FILES_OUT_DIR = "<android-project-dir>/app/src/main/kotlin/tv/segra/app"
+
+[target.aarch64-linux-android.dependencies]
+tao = { version = "0.34.5", default-features = false }
