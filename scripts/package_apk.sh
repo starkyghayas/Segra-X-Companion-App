@@ -8,15 +8,15 @@ set -euo pipefail
 
 abi="$1"
 case "$abi" in
-  aarch64) android_abi=arm64-v8a ;;
-  armv7) android_abi=armeabi-v7a ;;
+  aarch64) android_abi=arm64-v8a; triple=aarch64-linux-android; file_tag=arm64 ;;
+  armv7) android_abi=armeabi-v7a; triple=armv7-linux-androideabi; file_tag=armv7 ;;
   *) echo "Supported APK ABIs: aarch64, armv7" >&2; exit 2 ;;
 esac
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 build_tools="$ANDROID_HOME/build-tools/35.0.0"
-base="$root/target/${abi}-linux-android/release/libsegra_android.so"
-out="$root/dist/segra-${abi}.apk"
+base="$root/target/${triple}/release/libsegra_android.so"
+out="$root/dist/segra-${file_tag}.apk"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/lib/$android_abi" "$root/dist"

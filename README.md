@@ -9,24 +9,28 @@ website in a WebView.
 - Search the Segra games catalog
 - Search Segra users
 - Email sign-in, account registration, and sign-out
-- Android 7.0+ (`minSdk 24`) and ARMv7/ARM64/x86/x86_64 build targets
+- Android 7.0+ (`minSdk 24`) on 32-bit ARM and 64-bit ARM phones
 
-Segra's public API bundle exposes clip metadata editing and deletion for account
-clips, but clip listing/download actions and the like/comment API routes still
-need verification. Those controls are not advertised as implemented yet.
-Email registration can require verification through Segra.
+The website bundle confirms clip metadata editing and deletion routes, but the
+native app currently only exposes clip deletion by ID. The inspected public
+bundles did not reveal clip download, like, or comment routes, so those actions
+are not implemented. Registration can require email verification. The login
+cookie lasts for the current app process and is not restored after a restart.
 
 ## Build
 
-Install Rust, Android SDK Platform 35, NDK 27.2, Gradle 9.9.2, and the four Rust
-Android targets. Set `ANDROID_HOME`, `ANDROID_SDK_ROOT`, and `NDK_HOME`.
+Install Rust, Android SDK Platform 35, NDK 27.2, and the ARMv7 and ARM64 Rust
+Android targets. Set `ANDROID_HOME`, `ANDROID_SDK_ROOT`, and `NDK_HOME`. Create
+a signing keystore and set `APK_KEYSTORE`, `APK_KEY_ALIAS`, and
+`APK_KEYSTORE_PASSWORD` before packaging.
 
 ```sh
 cargo android build --release aarch64
-cd android
-./gradlew assembleUniversalRelease
+cargo android build --release armv7
+scripts/package_apk.sh aarch64
+scripts/package_apk.sh armv7
 ```
 
-The universal APK includes the ABIs built by the Gradle tasks. Use the
-`universal` flavor to install one APK on 64-bit and 32-bit ARM phones and the
-x86 emulator targets.
+Install `dist/segra-arm64.apk` on most current Android phones, or
+`dist/segra-armv7.apk` on 32-bit ARM phones. Keep the signing keystore safe and
+use the same keystore for future app updates.
