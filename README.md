@@ -1,36 +1,26 @@
 # Segra for Android
 
-Native Rust app for Segra TV using `egui` and Android NativeActivity. The app
-draws its screens in Rust and talks to Segra's HTTPS API; it does not embed the
-website in a WebView.
+A native Android app written in Rust with `egui` and Android NativeActivity. It draws its own screens and connects to Segra's APIs directly; it does not wrap the site in a WebView. The interface uses Segra's navy and gold palette, official logo, and the site's Roboto typography.
 
-## Current features
+## Features
 
-- Search the Segra games catalog
-- Search Segra users
+- Search Segra games and users
+- Browse game communities and covers
 - Email sign-in, account registration, and sign-out
-- Android 7.0+ (`minSdk 24`) on 32-bit ARM and 64-bit ARM phones
+- Featured Segra clip with like, comment, watch, and download actions
+- Delete your own clip by its ID
+- Universal APK supports `arm64-v8a`, `armeabi-v7a`, `x86_64`, and `x86`; Cortex-A53 phones use ARM64
+- Android 7.0+ (`minSdk 24`)
 
-The website bundle confirms clip metadata editing and deletion routes, but the
-native app currently only exposes clip deletion by ID. The inspected public
-bundles did not reveal clip download, like, or comment routes, so those actions
-are not implemented. Registration can require email verification. The login
-cookie lasts for the current app process and is not restored after a restart.
+Like and comment require a signed-in Segra account. Registration may require email verification. Watch opens the clip page on Segra; Download opens the clip's direct MP4 URL in an Android app that handles video. Login cookies last for the current app process and are not restored after a restart.
 
-## Build
+## Build and package
 
-Install Rust, Android SDK Platform 35, NDK 27.2, and the ARMv7 and ARM64 Rust
-Android targets. Set `ANDROID_HOME`, `ANDROID_SDK_ROOT`, and `NDK_HOME`. Create
-a signing keystore and set `APK_KEYSTORE`, `APK_KEY_ALIAS`, and
-`APK_KEYSTORE_PASSWORD` before packaging.
+Install Rust, Android SDK Platform 35, and NDK 27.2. Set `ANDROID_HOME` to the SDK directory. Build all four Android CPU targets and package the universal APK with:
 
 ```sh
-cargo android build --release aarch64
-cargo android build --release armv7
-scripts/package_apk.sh aarch64
-scripts/package_apk.sh armv7
+scripts/build_android.sh universal
+scripts/package_apk.sh universal
 ```
 
-Install `dist/segra-arm64.apk` on most current Android phones, or
-`dist/segra-armv7.apk` on 32-bit ARM phones. Keep the signing keystore safe and
-use the same keystore for future app updates.
+To build a single architecture, pass `arm64`, `armv7`, `x86_64`, or `x86` to both scripts. APK signing requires `APK_KEYSTORE`, `APK_KEY_ALIAS`, and `APK_KEYSTORE_PASSWORD`. Use the same keystore for future updates.

@@ -31,7 +31,11 @@ jobs:
           REPOSITORY: ${{ github.repository }}
         run: |
           gh release upload "$RELEASE_TAG" \
+            "releases/$RELEASE_TAG/segra-universal.apk" \
             "releases/$RELEASE_TAG/segra-arm64.apk" \
             "releases/$RELEASE_TAG/segra-armv7.apk" \
+            "releases/$RELEASE_TAG/segra-x86_64.apk" \
+            "releases/$RELEASE_TAG/segra-x86.apk" \
+            "releases/$RELEASE_TAG/SHA256SUMS.txt" \
             --clobber \
             --repo "$REPOSITORY"

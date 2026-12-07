@@ -1,0 +1,5 @@
+212786103be840c504cf87e355525b4d3f21e2f9b39a4a38783dbefefd90472f  releases/v1.0.1/segra-arm64.apk
+3836bf05ff560d693c22d1a9f3348c19dfdee85af4b30789ed94b8da616091ab  releases/v1.0.1/segra-armv7.apk
+85f390feab7b0c5773e284f34f5aadbee621835fe0c8584aa4a276a3c0f0b7bb  releases/v1.0.1/segra-universal.apk
+fe1924ab3754501e11a991c630ad95ee62f201a063eb397cfc435bf3c6b98720  releases/v1.0.1/segra-x86.apk
+fd14db68861dbc5bced738966e6b778b17cc440e496499adffc62d2bbc83ffd8  releases/v1.0.1/segra-x86_64.apk

@@ -2414,9 +2414,10 @@ dependencies = [
 
 [[package]]
 name = "segra_android"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "eframe",
+ "image",
  "log",
  "reqwest",
  "serde",
