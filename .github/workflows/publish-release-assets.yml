@@ -1,0 +1,37 @@
+name: Publish release APK assets
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag whose APKs should be uploaded
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  upload-apks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
+
+      - name: Upload APKs to GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          gh release upload "$RELEASE_TAG" \
+            "releases/$RELEASE_TAG/segra-arm64.apk" \
+            "releases/$RELEASE_TAG/segra-armv7.apk" \
+            --clobber \
+            --repo "$REPOSITORY"
